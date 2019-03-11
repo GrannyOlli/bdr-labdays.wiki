@@ -1,20 +1,20 @@
 
 
 
-# Setuo minishift and Eclipse Che
+# Setup minishift and Eclipse Che
 
 ## Installation
-
 
 follow https://docs.okd.io/latest/minishift/getting-started/preparing-to-install.html
 
 ## Configuration
 
+`
 $ minishift config set memory 6G
 $ minishift addons enable che
 $ minishift addons enable admin-user
 $ minishift addons enable registry-route
-
+`
 config change is only applied after minishift delete, minishift start
 addons will be enabled after minishift start or minishift addons apply …
 
