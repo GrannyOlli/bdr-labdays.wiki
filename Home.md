@@ -21,7 +21,7 @@ addons will be enabled after minishift start or minishift addons apply …
 
 ## Create Workspace and open sample project
 
-Open minishift console: $ minishift console
+Open minishift console: `$ minishift console`
 login as developer
 change to mini-che project
 click on the http://che-mini-che… link
