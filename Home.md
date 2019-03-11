@@ -20,7 +20,7 @@ addons will be enabled after minishift start or minishift addons apply …
 
 
 ## Create Workspace and open sample project
-http://che-mini-che.192.x.x.x.nip.io/
+
 Open minishift console: $ minishift console
 login as developer
 change to mini-che project
