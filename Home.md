@@ -50,7 +50,7 @@ If your project was build and running well, you could prepare a maven command, t
 This method could be used on any host, which has a OpenShift client (oc) or a Kubernetes API accessible.
 
 The following code should be inserted to the pom.xml:
-```
+```java
   <build>
         <plugins>
             <plugin>
