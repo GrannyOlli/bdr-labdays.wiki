@@ -40,3 +40,14 @@ cd ${current.project.path} && mvn spring-boot:run
 ```
 
 After starting the project will be available in the workspace container, open OpenShift Console, goto _mini-che_ Project, unfold workspace container for details, see networking/routes external and pick the one that refers to port 8080.
+
+## Build container image from within Che IDE
+
+If your project was build and running well, you could prepare a maven command, to create a image from within the workspace by using maven plugins.
+
+### Build container image by fabric8-maven-plugin
+
+
+
+### Build container image by docker-maven-plugin
+
