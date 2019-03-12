@@ -78,4 +78,58 @@ The following code should be inserted to the pom.xml:
 
 ### Build container image by docker-maven-plugin
 
-This method could be used on any host, which has all build requirements and a local docker installation.
+This method could be used on any host, which has local docker installation.
+
+The following code should be inserted to the pom.xml:
+```java
+	<profiles>
+		<profile>
+			<id>docker</id>
+			<activation>
+				<property>
+					<name>docker</name>
+				</property>
+			</activation>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>io.fabric8</groupId>
+						<artifactId>docker-maven-plugin</artifactId>
+						<version>0.28.0</version>
+						<executions>
+							<execution>
+								<id>image-build</id>
+								<goals>
+									<goal>build</goal>
+								</goals>
+								<phase>install</phase>
+							</execution>
+							<execution>
+								<id>image-push</id>
+								<goals>
+									<goal>push</goal>
+								</goals>
+								<phase>install</phase>
+							</execution>
+						</executions>
+						<configuration>
+							<images>
+								<image>
+									<name>docker-registry-default.192.168.42.112.nip.io/mini-che/de.bdr.labdays.apiserver:${project.version}</name>
+									<alias>dockerfile</alias>
+									<build>
+										<dockerFileDir>${project.basedir}/src/main/docker</dockerFileDir>
+										<assembly>
+											<descriptorRef>artifact</descriptorRef>
+										</assembly>
+									</build>
+								</image>
+							</images>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
+
+```
