@@ -47,7 +47,35 @@ If your project was build and running well, you could prepare a maven command, t
 
 ### Build container image by fabric8-maven-plugin
 
+This method could be used on any host, which has a OpenShift client (oc) or a Kubernetes API accessible.
 
+The following code should be inserted to the pom.xml:
+```
+  <build>
+        <plugins>
+            <plugin>
+                <groupId>io.fabric8</groupId>
+                <artifactId>fabric8-maven-plugin</artifactId>
+                <version>3.5.42</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>resource</goal>
+                            <goal>build</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <properties>
+        <java.version>1.8</java.version>
+        <fabric8.build.strategy>s2i</fabric8.build.strategy>
+        <fabric8.mode>openshift</fabric8.mode>
+    </properties>
+```
 
 ### Build container image by docker-maven-plugin
 
+This method could be used on any host, which has all build requirements and a local docker installation.
