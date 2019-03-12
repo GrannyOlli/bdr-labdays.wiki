@@ -133,3 +133,21 @@ The following code should be inserted to the pom.xml:
 	</profiles>
 
 ```
+
+## Enable helm on minishift
+
+To enable helm on Minishift you have to checkout the minishift addons to the host, the minishift vm is running on:
+`$ git clone https://github.com/minishift/minishift-addons.git`
+
+Afterwards go to add-on folder in minishift-addons directory:
+`$ cd minishift-addons/addons`
+
+Now install the helm addon:
+`$ minishift addons install helm/`
+
+Then enable and apply it to minishift (if running):
+```
+$ minishift addons apply helm
+```
+
+Now minishift has tiller service running and could be used.
